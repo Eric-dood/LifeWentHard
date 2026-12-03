@@ -9,7 +9,7 @@ const int MAX_SIZE = 20000;
 
 int main() 
 {
-    IntBinaryTree tree;
+    IntBinaryTree tree = IntBinaryTree();
     ifstream codes("codes.txt");
 
     //Random Seed Generator
@@ -54,6 +54,9 @@ int main()
                 cout << "Record " << str << " " << found << endl;
                 break;
             case 3:
+                cout << "Which would you like to find?\nChoice --> ";
+                getline(cin, str);
+                tree.remove(str);
                 break;
             case 4:
                 cout << "In what order do you want it printed?" << endl;
@@ -71,6 +74,8 @@ int main()
                 break;
         }
     }
+
+    cout << "Thank you for checking my program! :)" << endl;
 
     return 0;
 }
