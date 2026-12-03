@@ -11,10 +11,10 @@ int main()
     IntBinaryTree tree;
     ifstream codes("codes.txt");
 
-    int j[MAX_SIZE], count = 0;
+    string j = 0;
 
-    for (int i = 0; i < MAX_SIZE; i++)
-        tree.insertNode(i);
+    while (codes >> j)
+        tree.insertNode(j);
     tree.displayInOrder();
 
     return 0;
