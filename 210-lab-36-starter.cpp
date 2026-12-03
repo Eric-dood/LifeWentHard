@@ -12,6 +12,9 @@ int main()
     IntBinaryTree tree;
     ifstream codes("codes.txt");
 
+    //Random Seed Generator
+    srand(time(0));
+
     string codeList[MAX_SIZE];
     int j = 0, choice = 0, choice2 = 0;
 
@@ -36,6 +39,7 @@ int main()
         switch (choice)
         {
             case 1:
+                tree.insertNode(codeList[rand() % MAX_SIZE]);
                 break;
             case 2:
                 break;
