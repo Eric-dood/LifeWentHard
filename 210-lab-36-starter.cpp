@@ -11,7 +11,7 @@ int main()
     IntBinaryTree tree;
     ifstream codes("codes.txt");
 
-    string j = 0;
+    string j;
 
     while (codes >> j)
         tree.insertNode(j);
