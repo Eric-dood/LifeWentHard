@@ -13,7 +13,7 @@ int main()
     ifstream codes("codes.txt");
 
     string codeList[MAX_SIZE];
-    int j = 0, choice = 0;
+    int j = 0, choice = 0, choice2 = 0;
 
     if (!codes.good())
     {
@@ -27,21 +27,36 @@ int main()
     cout << "Welcome to the Records BST printer! Select any option below:" << endl << endl;
     while (choice != 5)
     {
-        cout << "[1] Add\n[2] Search\n[3] Remove" << endl;
-        cout << "[4] Print\n[5] Exit" << endl;
+        cout << "[1] Add Record\n[2] Search Record\n[3] Remove Record" << endl;
+        cout << "[4] Print BST List\n[5] Exit" << endl;
+        cout << "Choice --> ";
         cin >> choice;
         cin.ignore(1000, 10);
 
         switch (choice)
         {
             case 1:
+                break;
             case 2:
+                break;
             case 3:
-            case 4: break;
+                break;
+            case 4:
+                cout << "In what order do you want it printed?" << endl;
+                cout << "[1] Inorder\n[2] Preorder\n[3] Postorder" << endl;
+                cout << "Choice --> ";
+                cin >> choice2;
+                cin.ignore(1000, 10);
+
+                switch (choice2)
+                {
+                    case 1: tree.displayInOrder(); break;
+                    case 2: tree.displayPreOrder(); break;
+                    case 3: tree.displayPostOrder(); break;
+                }
+                break;
         }
     }
-
-    tree.displayInOrder();
 
     return 0;
 }
