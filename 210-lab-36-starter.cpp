@@ -16,7 +16,7 @@ int main()
     srand(time(0));
 
     string codeList[MAX_SIZE];
-    int j = 0, choice = 0, choice2 = 0;
+    int j = 0;
 
     if (!codes.good())
     {
@@ -27,6 +27,9 @@ int main()
         while (codes >> codeList[j++]);
     
     //Print the menu
+    int choice = 0, choice2 = 0;
+    string str, found;
+
     cout << "Welcome to the Records BST printer! Select any option below:" << endl << endl;
     while (choice != 5)
     {
@@ -42,6 +45,13 @@ int main()
                 tree.insertNode(codeList[rand() % MAX_SIZE]);
                 break;
             case 2:
+                cout << "Which would you like to find?\nChoice --> ";
+                getline(cin, str);
+                bool t;
+                t = tree.searchNode(str);
+                if (t) found = "found!";
+                else found = "not found.";
+                cout << "Record " << str << " " << found << endl;
                 break;
             case 3:
                 break;
