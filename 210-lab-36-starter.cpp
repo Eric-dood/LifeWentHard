@@ -48,7 +48,7 @@ int main()
         cin.ignore(1000, 10);
 
         //Have a validation check if responses are out of bounds
-        if (choice < 1 && choice > 5)
+        while (choice < 1 || choice > 5)
         {
             cout << "ERROR: Please enter between 1-5.\nChoice --> ";
             cin >> choice;
@@ -58,7 +58,7 @@ int main()
         //Start the choice list
         switch (choice)
         {
-            case 1:
+            case 1: //Add record
             {
                 int randomInt = rand() % MAX_SIZE;
                 string record = codeList[randomInt];
@@ -66,32 +66,54 @@ int main()
                 cout << "Record " << record << " added." << endl;
                 break;
             }
-            case 2:
+            case 2: //Search record
             {
                 cout << "Which would you like to find?\nChoice --> ";
                 getline(cin, str);
-                bool t;
-                t = tree.searchNode(str);
+                //use searchNode() to find the record
+                bool t = tree.searchNode(str);
+                //Simplify coding with using a found string
                 if (t) found = "found!";
                 else found = "not found.";
+                //Print the record message
                 cout << "Record " << str << " " << found << endl;
                 break;
             }
-            case 3:
+            case 3: //Delete record
             {
-                cout << "Which would you like to find?\nChoice --> ";
+                cout << "Which would you like to remove?\nChoice --> ";
                 getline(cin, str);
-                tree.remove(str);
+                //use searchNode() to find the record
+                bool t = tree.searchNode(str);
+                if (t)
+                {
+                    //Remove the record
+                    tree.remove(str);
+                    //Print the message
+                    cout << "Record " << str << " removed." << endl;
+                }
+                else //If record is not found, don't print the message
+                    cout << "Record " << str << " not found." << endl;
                 break;
             }
             case 4: //Print Record List
             {
+                //Ask the user how the program should print the list
                 cout << "In what order do you want it printed?" << endl;
                 cout << "[1] Inorder\n[2] Preorder\n[3] Postorder" << endl;
                 cout << "Choice --> ";
                 cin >> choice2;
                 cin.ignore(1000, 10);
 
+                //Do a validation loop
+                while (choice2 < 1 || choice2 > 3)
+                {
+                    cout << "ERROR: Please select a number between 1-3\nChoice --> ";
+                    cin >> choice2;
+                    cin.ignore(1000, 10);
+                }
+
+                //Do another switch statement for printing types
                 switch (choice2)
                 {
                     case 1: tree.displayInOrder(); break;
